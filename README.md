@@ -1,26 +1,43 @@
-# 🔥 Flamme
+# 💍 Jour J
 
-> Une question ou un petit défi chaque jour pour entretenir la complicité de votre couple.
+> Organisez votre mariage de A à Z — et créez le site internet de votre mariage —
+> au même endroit, simplement et en toute confidentialité.
 
-**Flamme** est une application web légère, pensée pour les couples qui veulent
-garder la flamme vivante au quotidien. Chaque jour, l'application propose une
-**question de complicité** ou un **petit défi tendresse**. Les deux partenaires
-voient la même proposition le même jour : il suffit de prendre un instant
-ensemble, puis de cocher « C'est fait » pour faire grandir votre série de jours.
+**Jour J** est une application web complète pour les futur·es marié·es. Elle
+réunit tout ce qu’il faut pour préparer le grand jour sans stress : un
+rétroplanning détaillé, le suivi du budget, la liste des invités et leurs
+réponses, le carnet de prestataires, le plan de table, le déroulé de la journée…
+et un **site de mariage** élégant à partager avec vos invités.
+
+Tout est **100 % privé** : vos données restent dans votre navigateur, rien
+n’est envoyé en ligne. Une fonction de **sauvegarde / restauration** vous permet
+de les exporter et de les retrouver sur un autre appareil.
 
 ## ✨ Fonctionnalités
 
-- **Question / défi du jour** — une proposition différente chaque jour, choisie
-  de façon déterministe pour que les deux partenaires aient la même.
-- **Trois modes** — *Surprise* (mélange), *Question* ou *Défi*.
-- **Série de jours (🔥 streak)** — entretenez la flamme jour après jour.
-- **Favoris** — gardez vos questions et défis préférés sous la main.
-- **Personnalisation** — vos prénoms et votre date de début, avec un compteur
-  de « jours ensemble ».
-- **100 % local & privé** — toutes les données restent dans votre navigateur,
-  rien n'est envoyé en ligne.
-- **Adaptée mobile** — interface responsive, agréable sur téléphone comme sur
-  ordinateur.
+### L’application d’organisation
+- **Tableau de bord** — compte à rebours jusqu’au jour J, progression du
+  rétroplanning, budget engagé, invités confirmés et prochaines tâches.
+- **Rétroplanning** — une checklist pré-remplie de ~40 tâches classiques,
+  organisées par échéance (de « 12 mois avant » au « jour J »). Cochez,
+  ajoutez et supprimez vos propres tâches.
+- **Budget** — suivez chaque poste de dépense (estimé / réel / acompte versé),
+  visualisez la répartition et ce qu’il reste à régler.
+- **Invités** — gérez votre liste par foyer, suivez les réponses (RSVP),
+  les accompagnants, la participation aux moments (vin d’honneur, repas, brunch)
+  et les régimes alimentaires.
+- **Prestataires** — centralisez vos contacts, devis et statuts de réservation
+  (lieu, traiteur, photographe, DJ, fleuriste…).
+- **Plan de table** — créez vos tables et répartissez vos invités confirmés.
+- **Déroulé du jour J** — composez la timeline de votre journée.
+
+### Le site internet du mariage
+- Une **page publique élégante** générée à partir de vos infos : prénoms, date,
+  lieu, mot d’accueil, votre histoire, le programme, le déroulé, les
+  informations pratiques, le dress code et le RSVP.
+- **Aperçu en direct** pendant l’édition.
+- Un **lien partageable** qui embarque vos informations : vos invités voient le
+  site même sans rien installer (l’app ne nécessite aucun serveur).
 
 ## 🚀 Démarrage
 
@@ -48,27 +65,54 @@ Le serveur de développement démarre sur http://localhost:5173.
 - [Vite](https://vitejs.dev/) (outil de build)
 - [Tailwind CSS](https://tailwindcss.com/) (styles)
 
+Aucune base de données, aucun backend : tout est stocké en local
+(`localStorage`) dans un unique objet, ce qui rend la sauvegarde et la
+restauration triviales.
+
 ## 📁 Structure du projet
 
 ```
 src/
-├── components/      # Composants d'interface (carte du jour, favoris, en-tête…)
+├── components/        # Interfaces des différentes sections
+│   ├── Onboarding.jsx     # Première configuration
+│   ├── Nav.jsx            # Navigation (barre latérale / onglets)
+│   ├── Dashboard.jsx      # Tableau de bord
+│   ├── Checklist.jsx      # Rétroplanning
+│   ├── Budget.jsx         # Budget
+│   ├── Guests.jsx         # Invités & RSVP
+│   ├── Vendors.jsx        # Prestataires
+│   ├── Seating.jsx        # Plan de table
+│   ├── Schedule.jsx       # Déroulé du jour J
+│   ├── WebsiteSection.jsx # Éditeur du site de mariage
+│   ├── PublicSite.jsx     # Page publique (aperçu + plein écran)
+│   └── ui.jsx             # Composants réutilisables (cartes, modale…)
 ├── data/
-│   └── prompts.js   # Les questions et défis
+│   └── wedding.js     # Phases, checklist type, catégories…
 ├── hooks/
 │   └── useLocalStorage.js
 ├── lib/
-│   └── daily.js     # Dates et sélection quotidienne déterministe
-├── App.jsx          # Composant racine
-└── main.jsx         # Point d'entrée
+│   ├── date.js        # Compte à rebours et formats de date
+│   ├── format.js      # Montants en euros, identifiants
+│   ├── stats.js       # Calculs agrégés (budget, invités…)
+│   └── share.js       # Lien partageable du site public
+├── store/
+│   └── wedding.jsx    # État global du mariage (contexte + localStorage)
+├── App.jsx            # Routage et mise en page
+└── main.jsx           # Point d’entrée
 ```
 
 ## 💡 Personnaliser le contenu
 
-Pour ajouter vos propres questions ou défis, modifiez les tableaux `QUESTIONS`
-et `DEFIS` dans [`src/data/prompts.js`](src/data/prompts.js). Donnez à chaque
-entrée un `id` unique (pour les favoris), un `theme` et un `text`.
+Pour adapter la checklist par défaut, les catégories de budget ou de
+prestataires, modifiez les tableaux correspondants dans
+[`src/data/wedding.js`](src/data/wedding.js).
+
+## 🔒 Confidentialité & sauvegarde
+
+Vos données ne quittent jamais votre appareil. Depuis l’onglet **Réglages**,
+vous pouvez à tout moment **exporter** une sauvegarde (fichier `.json`) et la
+**restaurer** sur un autre navigateur ou appareil.
 
 ---
 
-Fait avec 💛 pour entretenir les belles histoires.
+Fait avec 💛 pour que l’organisation de votre mariage reste un plaisir.

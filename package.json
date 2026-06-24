@@ -1,9 +1,9 @@
 {
-  "name": "flamme",
+  "name": "jour-j",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Application web pour aider les couples à entretenir leur flamme grâce à une question ou un défi par jour.",
+  "description": "Jour J — organisez votre mariage de A à Z (rétroplanning, budget, invités, prestataires, plan de table, déroulé) et créez le site internet de votre mariage.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
